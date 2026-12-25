@@ -1,6 +1,6 @@
 # 在 Hubstudio 中配置 JTProxy 代理
 
-[JTProxy 官网](https://jtproxy.com/?github) · [教程目录](../README.md) · [查看 PDF](../pdf/hubstudio.pdf)
+[JTProxy 官网](https://jtproxy.com/?github) · [教程目录](../README.md)
 
 [获取动态住宅代理](#动态住宅代理) · [获取静态 ISP 代理](#静态-isp-代理) · [直接配置浏览器](#配置浏览器)
 
@@ -21,27 +21,29 @@
 
 ![查看套餐](../images/jtproxy-02.png)
 
-### 3. 选择账户和协议
+### 3. 选择账号密码认证
 
-选择主账户或已启用的子账户。记下「代理协议」和对应端口，稍后在浏览器中填写。
+在「Authentication method」中选择「Username and password」，然后在「Authentication accounts」中选择要使用的代理账号。
 
-![选择账户和协议](../images/jtproxy-03.png)
+![选择账号密码认证](../images/jtproxy-03.png)
 
 ### 4. 设置地区和会话
 
-在「国家或地区」中选择目标市场。图中选择了美国，可在「[美国代理 IP](https://jtproxy.com/zh-CN/network/locations/united-states/?github)」查看当地线路。
+在「Proxy targeting」中依次选择国家或地区、州或省、城市。我们以[美国加利福尼亚州](https://jtproxy.com/zh-CN/network/locations/united-states/?github)的阿纳海姆市为例。
 
-需要连续访问多个页面时，选择「粘性会话」并设置时长。每次请求独立时，可选「每次请求轮换」。
+在「Session type」中选择「Rotating」可按请求轮换 IP。需要保持同一会话时，选择「Sticky」，再填写会话时长。图中以 120 分钟为例。
 
 ![设置地区和会话](../images/jtproxy-04.png)
 
-### 5. 复制连接信息
+### 5. 复制动态住宅代理参数
 
-将「输出格式」设为 `主机:端口:用户名:密码`，复制右侧的连接信息。请保留用户名中的地区、会话和时长参数。
+选择「Host:port」，将「Endpoint count」设为 `1`，在「Generated format」中选择 `hostname:port:username:password`。点击「Endpoint output list」下的「Copy all」复制整行，也可点击左侧各字段旁的复制图标。
 
-![复制连接信息](../images/jtproxy-05.png)
+格式示例　`proxy.myjtip.com:7788:Username:password`
 
-使用动态住宅代理时，可跳过静态 IP 设置，[直接配置浏览器](#配置浏览器)。
+![复制动态住宅代理参数](../images/jtproxy-05.png)
+
+`Username` 和 `password` 是占位符。修改地区或会话后，请重新复制完整的「Proxy username」，保留所有参数。复制完成后，[直接配置浏览器](#配置浏览器)。
 
 ## 静态 ISP 代理
 
@@ -85,16 +87,20 @@
 
 ![选择自定义代理](../images/hubstudio-11.png)
 
+四段式连接信息不含协议。第 3 步的测试命令在 `-x` 后使用 `https://`，对应 HTTPS 代理。请按自己后台显示的协议选择，端口以「Port」为准。
+
 ### 12. 填写代理信息
 
-在「代理主机」栏粘贴四段式连接信息，核对其余三项。若使用静态代理链接，请按下表分栏填写。
+在「代理主机」栏粘贴从 JTProxy 复制的四段式连接信息。若未自动填入其余三项，请按下表逐项填写。
 
-| Hubstudio 字段 | JTProxy 连接信息 |
-| --- | --- |
-| 代理主机 | 连接主机，只填域名或 IP 地址 |
-| 代理端口 | 所选协议对应的端口号 |
-| 代理账号 | 完整的代理用户名 |
-| 代理密码 | 该线路的代理密码 |
+| Hubstudio 字段 | JTProxy 后台 | 动态住宅示例 |
+| --- | --- | --- |
+| 代理主机 | Host | `proxy.myjtip.com` |
+| 代理端口 | Port | `7788` |
+| 代理账号 | Proxy username | `Username` |
+| 代理密码 | Password | `password` |
+
+请将 `Username` 和 `password` 换成后台生成的完整代理用户名和密码。静态 ISP 的四项信息均以第 8 步复制的链接为准。
 
 ![填写代理信息](../images/hubstudio-12.png)
 
@@ -132,7 +138,7 @@
 <details>
 <summary>截图来源与适用范围</summary>
 
-第 1 至 8 步使用 JTProxy 用户中心预览图。第 9 至 15 步的截图来自 Hubstudio 官方文档。图中的检测结果仅用于说明界面。我们尚未用 JTProxy 线路完成本教程的全流程验证。
+第 3 至 5 步为 JTProxy 后台截图，账号和密码已脱敏。第 1、2、6 至 8 步使用用户中心预览图。第 9 至 15 步的截图来自 Hubstudio 官方文档。检测结果为厂商示例，我们尚未使用 JTProxy 线路完成全流程验证。
 
 - [第 9、10、11、12、13、14、15 步](https://support-orig.hubstudio.cn/645e/2879)
 
