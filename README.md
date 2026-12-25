@@ -1,25 +1,26 @@
-# JTProxy 指纹浏览器配置教程
+# JTProxy 浏览器接入指南
 
-从 JTProxy 用户中心获取连接信息，在浏览器中配置代理，再核对实际出口 IP。选择下表中使用的浏览器，每篇教程均包含动态住宅与静态 ISP 两条路径。
+[JTProxy 官网](https://jtproxy.com/?github) · [代理产品](https://jtproxy.com/zh-CN/products/?github) · [地区覆盖](https://jtproxy.com/zh-CN/network/?github) · [解决方案](https://jtproxy.com/zh-CN/solutions/?github) · [联系我们](https://jtproxy.com/zh-CN/contact/?github)
 
-| 浏览器 | 图文教程 | 离线阅读 |
+我们为每款浏览器提供了动态住宅和静态 ISP 两种配置方法。选择下方教程，按已开通的产品获取连接信息。
+
+| 浏览器 | 图文教程 |
+| --- | --- |
+| AdsPower | [在 AdsPower 中配置 JTProxy 代理](guides/adspower.md) |
+| 比特浏览器 | [在比特浏览器中配置 JTProxy 代理](guides/bitbrowser.md) |
+| Hubstudio | [在 Hubstudio 中配置 JTProxy 代理](guides/hubstudio.md) |
+
+## 选择代理
+
+| 需求 | 产品 | 套餐 |
 | --- | --- | --- |
-| **AdsPower** | [新建环境，配置自定义代理并检查启动页](guides/adspower.md) | [查看 PDF](pdf/adspower.pdf) |
-| **比特浏览器** | [创建窗口，填写代理并核对工作台结果](guides/bitbrowser.md) | [查看 PDF](pdf/bitbrowser.pdf) |
-| **Hubstudio** | [新建环境，检测代理并确认出口 IP](guides/hubstudio.md) | [查看 PDF](pdf/hubstudio.pdf) |
+| 按地区查看网页，或在一段时间内保持同一会话 | [动态住宅代理](https://jtproxy.com/zh-CN/products/residential/?github) | [动态住宅套餐](https://jtproxy.com/zh-CN/pricing/residential/?github) |
+| 长期使用指定的出口 IP | [静态 ISP 代理](https://jtproxy.com/zh-CN/products/static-isp/?github) | [静态 ISP 价格与库存](https://jtproxy.com/zh-CN/pricing/static-isp/?github) |
 
-## 从哪一步开始
+如果已有代理主机、端口、账号和密码，可直接进入各篇教程的「配置浏览器」部分。
 
-- **动态住宅代理**　看第 2 至 5 步，选好地区、协议和会话方式，再跳到第 9 步。
-- **静态 ISP 代理**　看第 6 至 8 步，选择已交付的线路，再从第 9 步继续。
-- **已有连接信息**　直接看第 9 至 15 步。请准备代理主机、端口、代理账号、密码和协议。
+## 获取支持
 
-## 截图与使用范围
+检测失败时，请先查看[连接排查](https://jtproxy.com/zh-CN/resources/help/first-check/?github)。如果问题仍未解决，请[联系我们](https://jtproxy.com/zh-CN/contact/?github)，并提供浏览器版本、出错时间和脱敏后的报错信息。请勿在公开讨论中提交密码、二维码或完整连接串。
 
-JTProxy 后台截图来自预览版，浏览器图片取自各厂商公开的操作说明，每一步都附有对应来源。图片里的地址和检测结果仅用于说明界面，尚未使用 JTProxy 真实线路逐款联测。请按自己的交付信息填写。
-
-请仅在获授权的业务场景中使用。JTProxy 代理服务不支持在中国大陆地区使用。
-
-## 需要帮助
-
-如果检测失败，请先核对套餐状态、协议、端口及代理账号。通过 [JTProxy 客户支持](https://jtproxy.com/zh-CN/contact/) 提交浏览器版本、出错步骤和脱敏提示。请勿在公开讨论中粘贴代理链接、密码、二维码、令牌或订单详情。
+JTProxy 代理服务不支持在中国大陆地区使用。
